@@ -16,6 +16,20 @@ window.PRODUCTS = [
     ],
     "description": "",
     "price": "₹40,000"
+  },
+  {
+    "id": "modern-wooden-queen-size-bed-with-hydrau",
+    "name": "Modern Wooden Queen Size Bed With Hydraulic Storage",
+    "category": "beds",
+    "image": "assets/products/modern-wooden-queen-size-bed-with-hydrau-my8vfaf1-0.jpg",
+    "images": [
+      "assets/products/modern-wooden-queen-size-bed-with-hydrau-my8vfaf1-0.jpg",
+      "assets/products/modern-wooden-queen-size-bed-with-hydrau-my8vfaf1-1.jpg",
+      "assets/products/modern-wooden-queen-size-bed-with-hydrau-my8vfaf1-2.jpg",
+      "assets/products/modern-wooden-queen-size-bed-with-hydrau-my8vfaf1-3.jpg"
+    ],
+    "description": "",
+    "price": "₹40,000"
   }
 ];
 
