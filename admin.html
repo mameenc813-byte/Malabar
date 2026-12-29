@@ -150,9 +150,11 @@ dialog form{display:grid;gap:14px;padding:clamp(18px,4vw,28px)}dialog h2{font-si
 <label>Price <span class="hint" style="font-weight:400">(leave empty to show “Contact for Price”)</span><input name="price" maxlength="30" placeholder="e.g. ₹24,999"></label>
 <label>Description<textarea name="description" rows="3" maxlength="400"></textarea></label>
 <div>
-<span style="font-weight:700;font-size:.85rem">Photos (up to 6, the first one is the main photo)</span>
-<div id="eprev" style="display:flex;flex-wrap:wrap;gap:10px;margin:8px 0"></div>
-<input type="file" id="efile" accept="image/*" multiple></div>
+<span style="font-weight:700;font-size:.85rem">Photo</span>
+<div class="imgbox" style="margin-top:6px">
+<div class="prev" id="eprev">No photo</div>
+<div><input type="file" id="efile" accept="image/*"><button type="button" class="b b-sm" id="erm">Remove photo</button></div>
+</div></div>
 <label class="chk"><input type="checkbox" name="visible" checked> Show on website</label>
 <p class="err" id="eerr" role="alert"></p>
 <div class="dacts"><button type="button" class="b" id="ecancel">Cancel</button><button type="submit" class="b b-lime">Save product</button></div>
@@ -182,7 +184,7 @@ var SLOTS=[
 {path:'assets/gallery-4.jpg',label:'Gallery 4',max:1400}];
 var HEADER='// Managed by the admin page (admin.html). You can also edit this file by hand,\n// but keep both lists as valid JSON arrays so the admin page can read them.\n// category: sofas | beds | dining | wardrobes | office\n// image: path like "assets/products/sofa-01.jpg"; price "" => "Contact for Price"\n// HIDDEN_PRODUCTS are saved but not shown on the website.\n';
 var token='',branch='main',me='',products=[],prodSha=null,prodDirty=false,
-pending=new Map(),uploaded={},toDelete=new Set(),ed={index:-1,photos:[],busy:false},bust=Date.now();
+pending=new Map(),uploaded={},toDelete=new Set(),ed={index:-1,newImage:null,removed:false},bust=Date.now();
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 var tt;function toast(m,k){var t=$('#toast');t.textContent=m;t.className='show '+(k||'');clearTimeout(tt);if(k!=='busy')tt=setTimeout(function(){t.className=''},k==='bad'?6000:3200)}
 function toB64(str){var b=new TextEncoder().encode(str),s='';for(var i=0;i<b.length;i+=32768)s+=String.fromCharCode.apply(null,b.subarray(i,i+32768));return btoa(s)}
@@ -206,13 +208,12 @@ function getFile(path){return api('GET',rp('/contents/'+encodeURI(path)+'?ref='+
 function putFile(path,b64,msg,sha){var b={message:msg,content:b64,branch:branch};if(sha)b.sha=sha;return api('PUT',rp('/contents/'+encodeURI(path)),b)}
 function friendly(e){if(e.status===401)return'Your token is invalid or expired. Please sign in again.';if(e.status===403)return'GitHub refused this: the token needs “Contents: Read and write” on this repository.';if(e.status===404)return'Repository or file not found. Check that the token has access to '+CFG.owner+'/'+CFG.repo+'.';if(e.status===409||e.status===422)return'The file changed on GitHub since it was loaded. Reload this page and try again.';return e.message||'Something went wrong.'}
 function arr(txt){var t=txt.split('\n').filter(function(l){return l.trim().indexOf('//')!==0}).join('\n'),i=t.indexOf('['),j=t.lastIndexOf(']');if(i<0||j<i)return[];return JSON.parse(t.slice(i,j+1))}
-function pics(p){return p.images&&p.images.length?p.images.slice():(p.image?[p.image]:[])}
-function norm(p,hidden){return{id:String(p.id||''),name:String(p.name||''),category:p.category||'sofas',image:p.image||'',images:pics(p),description:p.description||'',price:p.price||'',hidden:!!hidden}}
+function norm(p,hidden){return{id:String(p.id||''),name:String(p.name||''),category:p.category||'sofas',image:p.image||'',description:p.description||'',price:p.price||'',hidden:!!hidden}}
 function parse(text){var a=text.indexOf('window.PRODUCTS'),b=text.indexOf('window.HIDDEN_PRODUCTS');
 if(a<0)throw new Error('products.js does not define window.PRODUCTS.');
 var vis=arr(b>a?text.slice(a,b):text.slice(a)),hid=b>=0?arr(b>a?text.slice(b):text.slice(b,a)):[];
 return vis.map(function(p){return norm(p,false)}).concat(hid.map(function(p){return norm(p,true)}))}
-function clean(p){return{id:p.id,name:p.name,category:p.category,image:p.image,images:p.images,description:p.description,price:p.price}}
+function clean(p){return{id:p.id,name:p.name,category:p.category,image:p.image,description:p.description,price:p.price}}
 function serialize(){return HEADER+'window.PRODUCTS = '+JSON.stringify(products.filter(function(p){return!p.hidden}).map(clean),null,2)+';\n\nwindow.HIDDEN_PRODUCTS = '+JSON.stringify(products.filter(function(p){return p.hidden}).map(clean),null,2)+';\n'}
 function loadProducts(){return getFile('products.js').then(function(d){
 if(!d){products=[];prodSha=null;return}
@@ -222,7 +223,7 @@ function count(){return pending.size+toDelete.size+(prodDirty?1:0)}
 function refresh(){var n=count(),b=$('#pub');b.disabled=!n;b.textContent=n?'PUBLISH CHANGES ('+n+')':'PUBLISH CHANGES'}
 addEventListener('beforeunload',function(e){if(count()){e.preventDefault();e.returnValue=''}});
 function release(path){if(!path)return;if(pending.has(path)){URL.revokeObjectURL(pending.get(path).url);pending.delete(path)}
-else if(path.indexOf('assets/products/')===0&&!products.some(function(p){return pics(p).indexOf(path)>-1}))toDelete.add(path)}
+else if(path.indexOf('assets/products/')===0&&!products.some(function(p){return p.image===path}))toDelete.add(path)}
 function renderProducts(){var q=$('#pq').value.trim().toLowerCase(),f=$('#pcat').value,filtered=!!(q||f),box=$('#plist');
 var rows=products.map(function(p,i){return{p:p,i:i}}).filter(function(r){return(!f||r.p.category===f)&&(!q||(r.p.name+' '+r.p.description).toLowerCase().indexOf(q)>-1)});
 if(!rows.length){box.innerHTML='<div class="empty"><h3>'+(products.length?'No products match':'No products yet')+'</h3><p style="margin:8px 0 16px">'+(products.length?'Try a different search.':'Add your first product to show it on the website.')+'</p>'+(products.length?'':'<button class="b b-dark" data-act="add">+ Add product</button>')+'</div>';return}
@@ -240,33 +241,25 @@ if(a==='edit')openEditor(i);
 else if(a==='toggle'){p.hidden=!p.hidden;prodDirty=true}
 else if(a==='up'&&i>0){products.splice(i-1,0,products.splice(i,1)[0]);prodDirty=true}
 else if(a==='down'&&i<products.length-1){products.splice(i+1,0,products.splice(i,1)[0]);prodDirty=true}
-else if(a==='del'){if(!confirm('Delete “'+p.name+'”? This is applied when you publish.'))return;products.splice(i,1);pics(p).forEach(release);prodDirty=true}
+else if(a==='del'){if(!confirm('Delete “'+p.name+'”? This is applied when you publish.'))return;products.splice(i,1);release(p.image);prodDirty=true}
 refresh();renderProducts()});
 $('#pq').oninput=renderProducts;$('#pcat').onchange=renderProducts;$('#addp').onclick=function(){openEditor(-1)};
 var dlg=$('#ed'),edf=$('#edf');
-function drawPhotos(){$('#eprev').innerHTML=ed.photos.map(function(x,i){return'<div style="text-align:center"><div class="prev"><img src="'+esc(x.img?x.img.url:previewFor(x.path))+'" alt=""></div>'+(i?'<button type="button" class="b b-sm" data-main="'+i+'">Make main</button> ':'<small>Main photo</small> ')+'<button type="button" class="b b-sm" data-rm="'+i+'" aria-label="Remove photo">×</button></div>'}).join('')||'No photos'}
-function dropNew(){ed.photos.forEach(function(x){if(x.img)URL.revokeObjectURL(x.img.url)});ed.photos=[]}
-function openEditor(i){ed={index:i,photos:[],busy:false};var p=i>=0?products[i]:{name:'',category:$('#pcat').value||'sofas',price:'',description:'',image:'',hidden:false};
+function setPrev(path){var u=ed.newImage?ed.newImage.url:(ed.removed?'':previewFor(path));$('#eprev').innerHTML=u?'<img src="'+esc(u)+'" alt="" onerror="this.parentNode.textContent=\'No photo\'">':'No photo'}
+function openEditor(i){ed={index:i,newImage:null,removed:false};var p=i>=0?products[i]:{name:'',category:$('#pcat').value||'sofas',price:'',description:'',image:'',hidden:false};
 $('#edt').textContent=i>=0?'Edit product':'Add product';edf.name.value=p.name;edf.category.value=p.category;edf.price.value=p.price;edf.description.value=p.description;edf.visible.checked=!p.hidden;
-$('#efile').value='';$('#eerr').textContent='';dropNew();ed.photos=pics(p).map(function(x){return{path:x}});drawPhotos();dlg.showModal();edf.name.focus()}
-$('#efile').onchange=function(){var files=Array.from(this.files),inp=this;if(!files.length)return;
-var room=6-ed.photos.length;$('#eerr').textContent=files.length>room?'Only 6 photos are allowed per product.':'';
-ed.busy=true;var list=ed.photos,chain=Promise.resolve();
-files.slice(0,room).forEach(function(f){chain=chain.then(function(){return processImage(f,1600).then(function(r){if(list===ed.photos&&dlg.open){list.push({img:r});drawPhotos()}},function(e){$('#eerr').textContent=e.message})})});
-chain.then(function(){ed.busy=false;inp.value=''})};
-$('#eprev').onclick=function(e){var r=e.target.closest('[data-rm]'),m=e.target.closest('[data-main]');
-if(r){var x=ed.photos.splice(+r.dataset.rm,1)[0];if(x.img)URL.revokeObjectURL(x.img.url)}
-else if(m)ed.photos.unshift(ed.photos.splice(+m.dataset.main,1)[0]);else return;drawPhotos()};
-$('#ecancel').onclick=function(){dropNew();dlg.close()};
+$('#efile').value='';$('#eerr').textContent='';setPrev(p.image);dlg.showModal();edf.name.focus()}
+$('#efile').onchange=function(){var f=this.files[0];if(!f)return;$('#eerr').textContent='';$('#eprev').textContent='Processing…';
+processImage(f,1600).then(function(r){if(ed.newImage)URL.revokeObjectURL(ed.newImage.url);ed.newImage=r;ed.removed=false;setPrev('')},function(e){$('#eerr').textContent=e.message;setPrev(ed.index>=0?products[ed.index].image:'')})};
+$('#erm').onclick=function(){if(ed.newImage){URL.revokeObjectURL(ed.newImage.url);ed.newImage=null}ed.removed=true;$('#efile').value='';setPrev('')};
+$('#ecancel').onclick=function(){if(ed.newImage)URL.revokeObjectURL(ed.newImage.url);ed.newImage=null;dlg.close()};
 edf.onsubmit=function(e){e.preventDefault();var name=edf.name.value.trim();
 if(!name){$('#eerr').textContent='Please enter a product name.';edf.name.focus();return}
-if(ed.busy){$('#eerr').textContent='Please wait, photos are still processing.';return}
-var isNew=ed.index<0,p=isNew?{id:uniqueId(name)}:products[ed.index],old=pics(p);
+var isNew=ed.index<0,p=isNew?{id:uniqueId(name)}:products[ed.index],old=p.image||'',img=old;
 p.name=name;p.category=edf.category.value;p.price=edf.price.value.trim();p.description=edf.description.value.trim();p.hidden=!edf.visible.checked;
-var stamp=Date.now().toString(36);
-p.images=ed.photos.map(function(x,n){if(!x.img)return x.path;var path='assets/products/'+p.id+'-'+stamp+'-'+n+'.jpg';pending.set(path,x.img);return path});
-ed.photos=[];p.image=p.images[0]||'';if(isNew)products.push(p);
-old.forEach(function(x){if(p.images.indexOf(x)<0)release(x)});
+if(ed.newImage){img='assets/products/'+p.id+'-'+Date.now().toString(36)+'.jpg';pending.set(img,ed.newImage);ed.newImage=null}else if(ed.removed){img=''}
+p.image=img;if(isNew)products.push(p);
+if(old&&old!==img)release(old);
 prodDirty=true;dlg.close();refresh();renderProducts();toast(isNew?'Product added. Press Publish to go live.':'Product updated. Press Publish to go live.')};
 function renderSlots(){$('#slots').innerHTML=SLOTS.map(function(s,i){var pend=pending.has(s.path),u=previewFor(s.path);
 return'<div class="slot"><div class="im"><img src="'+esc(u)+'" alt="'+esc(s.label)+'" onerror="this.replaceWith(document.createTextNode(\'No image yet\'))"></div><div class="in"><h3>'+esc(s.label)+(pend?'<span class="tag warn">Pending</span>':'')+'</h3>'+(s.hint?'<div class="hint">'+esc(s.hint)+'</div>':'')+
