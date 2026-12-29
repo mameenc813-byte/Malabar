@@ -68,6 +68,21 @@ window.PRODUCTS = [
     ],
     "description": "",
     "price": "₹25999"
+  },
+  {
+    "id": "colorprovincial-teak-bed-se",
+    "name": "ColorProvincial Teak bed se",
+    "category": "beds",
+    "image": "assets/products/colorprovincial-teak-bed-se-my90x13b-0.jpg",
+    "images": [
+      "assets/products/colorprovincial-teak-bed-se-my90x13b-0.jpg",
+      "assets/products/colorprovincial-teak-bed-se-my90x13b-1.jpg",
+      "assets/products/colorprovincial-teak-bed-se-my90x13b-2.jpg",
+      "assets/products/colorprovincial-teak-bed-se-my90x13b-3.jpg"
+    ],
+    "colors": [],
+    "description": "",
+    "price": "₹40,000"
   }
 ];
 
