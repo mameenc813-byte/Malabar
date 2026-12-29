@@ -44,7 +44,28 @@ window.PRODUCTS = [
       "assets/products/vetra-2-seater-leather-sofa-in-olive-col-my8zv08y-2.jpg",
       "assets/products/vetra-2-seater-leather-sofa-in-olive-col-my8zv08y-3.jpg"
     ],
-    "colors": [],
+    "colors": [
+      {
+        "name": "Minimalist Beige Sofa Living Room",
+        "image": "assets/products/vetra-2-seater-leather-sofa-in-olive-col-my90fhbf-c0.jpg"
+      },
+      {
+        "name": "Modern Beige Loveseat Sofa",
+        "image": "assets/products/vetra-2-seater-leather-sofa-in-olive-col-my90fhbf-c1.jpg"
+      },
+      {
+        "name": "Modern Beige Sofa with Cushions",
+        "image": "assets/products/vetra-2-seater-leather-sofa-in-olive-col-my90fhbf-c2.jpg"
+      },
+      {
+        "name": "Sunlit Modern Beige Living Room",
+        "image": "assets/products/vetra-2-seater-leather-sofa-in-olive-col-my90fhbf-c3.jpg"
+      },
+      {
+        "name": "Beige Sofa Corner Detail",
+        "image": "assets/products/vetra-2-seater-leather-sofa-in-olive-col-my90fhbf-c4.jpg"
+      }
+    ],
     "description": "",
     "price": "₹25999"
   }
