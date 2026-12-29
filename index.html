@@ -84,12 +84,10 @@ nav.open{transform:none;visibility:visible}#menuBtn{display:grid;position:relati
 .ph img{cursor:pointer}
 .thumbs{display:flex;gap:8px;overflow-x:auto;margin:8px 0}.thumbs img{width:64px;height:64px;object-fit:cover;border-radius:10px;border:2px solid transparent;cursor:pointer;flex:0 0 auto}.thumbs img[aria-current=true]{border-color:var(--forest)}
 .cnt{position:absolute;left:12px;bottom:12px;background:rgba(0,0,0,.6);color:#fff;border-radius:99px;padding:3px 10px;font-size:.75rem;pointer-events:none}
-.quick{display:flex;gap:clamp(14px,4vw,48px);overflow-x:auto;justify-content:safe center;padding:96px 16px 14px;background:var(--forest)}
-.quick a{flex:0 0 auto;width:82px;text-align:center;color:#fff;text-decoration:none;font-size:.78rem;font-weight:700}
-.quick img{display:block;width:70px;height:70px;margin:0 auto 7px;border-radius:50%;object-fit:cover;border:2px solid #fff;background:var(--sage)}
 #products,#back{display:none}
-body.shop #products{display:block;padding-top:24px!important;min-height:70vh}
-body.shop main>:not(#products):not(.quick){display:none}
+body.shop header{background:var(--forest)}
+body.shop #products{display:block;padding-top:110px!important;min-height:70vh}
+body.shop main>:not(#products){display:none}
 body.shop #back{display:inline-block;margin-bottom:16px}
 body.incat .chip[data-f]{display:none}
 /* statement */
@@ -148,13 +146,6 @@ footer{background:var(--forest);color:var(--cream);padding:70px 0 30px}
 </div></div></header>
 
 <main id="top">
-<div class="quick" role="navigation" aria-label="Shop by category">
-<a href="#shop-sofas" data-cat="sofas"><img src="assets/cat-sofas.jpg" alt="">Sofas</a>
-<a href="#shop-beds" data-cat="beds"><img src="assets/cat-beds.jpg" alt="">Beds</a>
-<a href="#shop-dining" data-cat="dining"><img src="assets/cat-dining.jpg" alt="">Dining</a>
-<a href="#shop-wardrobes" data-cat="wardrobes"><img src="assets/cat-wardrobes.jpg" alt="">Wardrobes</a>
-<a href="#shop-office" data-cat="office"><img src="assets/cat-office.jpg" alt="">Office</a>
-</div>
 <section class="hero" style="padding-top:0">
 <img class="bg" src="assets/hero.jpg" alt="Contemporary living room with sofa, wooden coffee tables and large windows" fetchpriority="high" onerror="this.remove()">
 <div class="wrap">
