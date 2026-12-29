@@ -14,6 +14,7 @@ window.PRODUCTS = [
       "assets/products/home-sofa-set-l-shape-sofa-my85m5gz-1.jpg",
       "assets/products/home-sofa-set-l-shape-sofa-my85m5gz-2.jpg"
     ],
+    "colors": [],
     "description": "",
     "price": "₹40,000"
   },
@@ -28,8 +29,24 @@ window.PRODUCTS = [
       "assets/products/modern-wooden-queen-size-bed-with-hydrau-my8vfaf1-2.jpg",
       "assets/products/modern-wooden-queen-size-bed-with-hydrau-my8vfaf1-3.jpg"
     ],
+    "colors": [],
     "description": "",
     "price": "₹40,000"
+  },
+  {
+    "id": "vetra-2-seater-leather-sofa-in-olive-col",
+    "name": "Vetra 2 Seater Leather Sofa In Olive Colour",
+    "category": "sofas",
+    "image": "assets/products/vetra-2-seater-leather-sofa-in-olive-col-my8zv08y-0.jpg",
+    "images": [
+      "assets/products/vetra-2-seater-leather-sofa-in-olive-col-my8zv08y-0.jpg",
+      "assets/products/vetra-2-seater-leather-sofa-in-olive-col-my8zv08y-1.jpg",
+      "assets/products/vetra-2-seater-leather-sofa-in-olive-col-my8zv08y-2.jpg",
+      "assets/products/vetra-2-seater-leather-sofa-in-olive-col-my8zv08y-3.jpg"
+    ],
+    "colors": [],
+    "description": "",
+    "price": "₹25999"
   }
 ];
 
