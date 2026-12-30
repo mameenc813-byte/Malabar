@@ -100,6 +100,20 @@ window.PRODUCTS = [
     "colors": [],
     "description": "",
     "price": ""
+  },
+  {
+    "id": "adolph-sheesham-wood-king-size-bed-witho",
+    "name": "Adolph Sheesham Wood King Size Bed Without Storage",
+    "category": "beds",
+    "image": "assets/products/adolph-sheesham-wood-king-size-bed-witho-myaa8vs4-0.jpg",
+    "images": [
+      "assets/products/adolph-sheesham-wood-king-size-bed-witho-myaa8vs4-0.jpg",
+      "assets/products/adolph-sheesham-wood-king-size-bed-witho-myaa8vs4-1.jpg",
+      "assets/products/adolph-sheesham-wood-king-size-bed-witho-myaa8vs4-2.jpg"
+    ],
+    "colors": [],
+    "description": "",
+    "price": "₹25999"
   }
 ];
 
