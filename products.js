@@ -83,6 +83,23 @@ window.PRODUCTS = [
     "colors": [],
     "description": "",
     "price": "₹40,000"
+  },
+  {
+    "id": "brixton-sheesham-wood-bed-with-box-stora",
+    "name": "Brixton Sheesham Wood Bed With Box Storage (King Size, Honey Finish)",
+    "category": "beds",
+    "image": "assets/products/brixton-sheesham-wood-bed-with-box-stora-my9v5phd-0.jpg",
+    "images": [
+      "assets/products/brixton-sheesham-wood-bed-with-box-stora-my9v5phd-0.jpg",
+      "assets/products/brixton-sheesham-wood-bed-with-box-stora-my9v5phd-1.jpg",
+      "assets/products/brixton-sheesham-wood-bed-with-box-stora-my9v5phd-2.jpg",
+      "assets/products/brixton-sheesham-wood-bed-with-box-stora-my9v5phd-3.jpg",
+      "assets/products/brixton-sheesham-wood-bed-with-box-stora-my9v5phd-4.jpg",
+      "assets/products/brixton-sheesham-wood-bed-with-box-stora-my9v5phd-5.jpg"
+    ],
+    "colors": [],
+    "description": "",
+    "price": ""
   }
 ];
 
