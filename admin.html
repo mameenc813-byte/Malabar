@@ -170,7 +170,7 @@ dialog form{display:grid;gap:14px;padding:clamp(18px,4vw,28px)}dialog h2{font-si
 var $=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return[].slice.call((r||document).querySelectorAll(s))};
 var CFG=(function(){var m=location.hostname.match(/^([^.]+)\.github\.io$/),p=location.pathname.split('/')[1];
 if(m&&p&&p.indexOf('.')<0)return{owner:m[1],repo:p};return{owner:'mameenc813-byte',repo:'Malabar'}})();
-var CATS={sofas:'Sofas',beds:'Beds',dining:'Dining Sets',wardrobes:'Wardrobes',office:'Office Chair'};
+var CATS={sofas:'Sofas',beds:'Beds',dining:'Dining Sets',wardrobes:'Wardrobes',office:'Office Chair',study:'Study Table'};
 var SLOTS=[
 {path:'assets/hero.jpg',label:'Homepage hero',max:2200,hint:'Wide living-room photo'},
 {path:'assets/about.jpg',label:'About / showroom',max:1600,hint:'Portrait or square works best'},
@@ -179,11 +179,12 @@ var SLOTS=[
 {path:'assets/cat-dining.jpg',label:'Category: Dining Sets',max:1400},
 {path:'assets/cat-wardrobes.jpg',label:'Category: Wardrobes',max:1400},
 {path:'assets/cat-office.jpg',label:'Category: Office Chair',max:1400},
+{path:'assets/cat-study.jpg',label:'Category: Study Table',max:1400},
 {path:'assets/gallery-1.jpg',label:'Gallery 1 (large)',max:1600},
 {path:'assets/gallery-2.jpg',label:'Gallery 2',max:1400},
 {path:'assets/gallery-3.jpg',label:'Gallery 3',max:1400},
 {path:'assets/gallery-4.jpg',label:'Gallery 4',max:1400}];
-var HEADER='// Managed by the admin page (admin.html). You can also edit this file by hand,\n// but keep both lists as valid JSON arrays so the admin page can read them.\n// category: sofas | beds | dining | wardrobes | office\n// image: path like "assets/products/sofa-01.jpg"; price "" => "Contact for Price"\n// HIDDEN_PRODUCTS are saved but not shown on the website.\n';
+var HEADER='// Managed by the admin page (admin.html). You can also edit this file by hand,\n// but keep both lists as valid JSON arrays so the admin page can read them.\n// category: sofas | beds | dining | wardrobes | office | study\n// image: path like "assets/products/sofa-01.jpg"; price "" => "Contact for Price"\n// HIDDEN_PRODUCTS are saved but not shown on the website.\n';
 var token='',branch='main',me='',products=[],prodSha=null,prodDirty=false,
 pending=new Map(),uploaded={},toDelete=new Set(),ed={index:-1,photos:[],busy:false},bust=Date.now();
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
