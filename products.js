@@ -1,6 +1,6 @@
 // Managed by the admin page (admin.html). You can also edit this file by hand,
 // but keep both lists as valid JSON arrays so the admin page can read them.
-// category: sofas | beds | dining | wardrobes | office
+// category: sofas | beds | dining | wardrobes | office | study
 // image: path like "assets/products/sofa-01.jpg"; price "" => "Contact for Price"
 // HIDDEN_PRODUCTS are saved but not shown on the website.
 window.PRODUCTS = [
@@ -114,6 +114,20 @@ window.PRODUCTS = [
     "colors": [],
     "description": "",
     "price": "₹25999"
+  },
+  {
+    "id": "rickman-fabric-accent-chair-in-hot-pink-",
+    "name": "Rickman Fabric Accent Chair in Hot Pink Colour",
+    "category": "office",
+    "image": "assets/products/rickman-fabric-accent-chair-in-hot-pink--myb4pxkw-0.jpg",
+    "images": [
+      "assets/products/rickman-fabric-accent-chair-in-hot-pink--myb4pxkw-0.jpg",
+      "assets/products/rickman-fabric-accent-chair-in-hot-pink--myb4pxkw-1.jpg",
+      "assets/products/rickman-fabric-accent-chair-in-hot-pink--myb4pxkw-2.jpg"
+    ],
+    "colors": [],
+    "description": "",
+    "price": "8000"
   }
 ];
 
