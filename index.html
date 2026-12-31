@@ -170,7 +170,7 @@ footer{background:var(--forest);color:var(--cream);padding:70px 0 30px}
 <a class="cat" href="#shop-beds" data-cat="beds"><img src="assets/cat-beds.jpg" alt="Beds" loading="lazy" onerror="this.remove()"><span>Beds</span></a>
 <a class="cat" href="#shop-dining" data-cat="dining"><img src="assets/cat-dining.jpg" alt="Dining sets" loading="lazy" onerror="this.remove()"><span>Dining Sets</span></a>
 <a class="cat" href="#shop-wardrobes" data-cat="wardrobes"><img src="assets/cat-wardrobes.jpg" alt="Wardrobes" loading="lazy" onerror="this.remove()"><span>Wardrobes</span></a>
-<a class="cat" href="#shop-office" data-cat="office"><img src="assets/cat-office.jpg" alt="Office furniture" loading="lazy" onerror="this.remove()"><span>Office Furniture</span></a>
+<a class="cat" href="#shop-office" data-cat="office"><img src="assets/cat-office.jpg" alt="Office furniture" loading="lazy" onerror="this.remove()"><span>Office Chair</span></a>
 </div></div></section>
 
 <section id="products" style="padding-top:0"><div class="wrap">
@@ -179,7 +179,7 @@ footer{background:var(--forest);color:var(--cream);padding:70px 0 30px}
 <p class="rv" style="max-width:520px;margin-top:12px">Explore furniture that brings comfort, character and style into your everyday life.</p>
 <div class="tools" id="tools">
 <input class="search-in" id="q" type="search" placeholder="Search products" aria-label="Search products">
-<button class="chip" aria-pressed="true" data-f="all">All</button><button class="chip" aria-pressed="false" data-f="sofas">Sofas</button><button class="chip" aria-pressed="false" data-f="beds">Beds</button><button class="chip" aria-pressed="false" data-f="dining">Dining Sets</button><button class="chip" aria-pressed="false" data-f="wardrobes">Wardrobes</button><button class="chip" aria-pressed="false" data-f="office">Office Furniture</button>
+<button class="chip" aria-pressed="true" data-f="all">All</button><button class="chip" aria-pressed="false" data-f="sofas">Sofas</button><button class="chip" aria-pressed="false" data-f="beds">Beds</button><button class="chip" aria-pressed="false" data-f="dining">Dining Sets</button><button class="chip" aria-pressed="false" data-f="wardrobes">Wardrobes</button><button class="chip" aria-pressed="false" data-f="office">Office Chair</button>
 </div>
 <div class="pgrid" id="grid" aria-live="polite"></div>
 </div></section>
@@ -202,7 +202,7 @@ footer{background:var(--forest);color:var(--cream);padding:70px 0 30px}
 <h2>Made for <em>Your Space.</em></h2>
 <p class="intro">Have something special in mind? Tell us what you are looking for and enquire about your furniture requirements.</p>
 <form class="f" id="cf" novalidate>
-<label>Furniture category<select name="cat" required><option value="">Choose…</option><option>Sofas</option><option>Beds</option><option>Dining Sets</option><option>Wardrobes</option><option>Office Furniture</option></select><span class="err"></span></label>
+<label>Furniture category<select name="cat" required><option value="">Choose…</option><option>Sofas</option><option>Beds</option><option>Dining Sets</option><option>Wardrobes</option><option>Office Chair</option></select><span class="err"></span></label>
 <label>Preferred style<select name="style"><option value="">No preference</option><option>Modern</option><option>Classic</option><option>Minimal</option><option>Traditional</option></select></label>
 <label>Material preference<input name="material" placeholder="e.g. teak, engineered wood, fabric"></label>
 <label>Colour or finish<input name="finish" placeholder="e.g. walnut, white, natural"></label>
@@ -261,7 +261,7 @@ footer{background:var(--forest);color:var(--cream);padding:70px 0 30px}
 <footer><div class="wrap"><div class="fg">
 <div><p class="brand">Grand Malabar Furniture</p><p>The Art of Fine Living.</p></div>
 <div><h4>Explore</h4><a href="#top">Home</a><a href="#products">Products</a><a href="#offers">Offers</a><a href="#about">About</a><a href="#customization">Customization</a><a href="#showroom">Showroom</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></div>
-<div><h4>Categories</h4><a href="#shop-sofas" data-cat="sofas">Sofas</a><a href="#shop-beds" data-cat="beds">Beds</a><a href="#shop-dining" data-cat="dining">Dining Sets</a><a href="#shop-wardrobes" data-cat="wardrobes">Wardrobes</a><a href="#shop-office" data-cat="office">Office Furniture</a></div>
+<div><h4>Categories</h4><a href="#shop-sofas" data-cat="sofas">Sofas</a><a href="#shop-beds" data-cat="beds">Beds</a><a href="#shop-dining" data-cat="dining">Dining Sets</a><a href="#shop-wardrobes" data-cat="wardrobes">Wardrobes</a><a href="#shop-office" data-cat="office">Office Chair</a></div>
 <div><h4>Contact</h4><p>Narikkuni – Kumara Swami Road, Kozhikode, Kerala.</p><a href="tel:+919048318677">+91 90483 18677</a><a href="https://wa.me/919048318677" target="_blank" rel="noopener">WhatsApp</a></div>
 </div><p class="copy">© <span id="yr">2026</span> Grand Malabar Furniture. All rights reserved.</p></div></footer>
 
@@ -276,7 +276,7 @@ footer{background:var(--forest);color:var(--cream);padding:70px 0 30px}
 <script>
 (function(){
 var WA="919048318677",$=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return[].slice.call((r||document).querySelectorAll(s))};
-var LABEL={sofas:"Sofas",beds:"Beds",dining:"Dining Sets",wardrobes:"Wardrobes",office:"Office Furniture"};
+var LABEL={sofas:"Sofas",beds:"Beds",dining:"Dining Sets",wardrobes:"Wardrobes",office:"Office Chair"};
 var P=window.PRODUCTS||[],filter="all",grid=$("#grid");
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function wa(t){return"https://wa.me/"+WA+"?text="+encodeURIComponent(t)}
