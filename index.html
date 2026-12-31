@@ -92,10 +92,10 @@ body.shop #back{display:inline-block;margin-bottom:16px}
 body.incat .chip[data-f]{display:none}
 .sw{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}.sw button{width:84px;padding:4px;background:#fff;border:2px solid #e8e1cc;border-radius:10px;cursor:pointer;font:inherit;font-size:.72rem;color:inherit}.sw button[aria-pressed=true]{border-color:#e8743b}.sw img{display:block;width:100%;height:56px;object-fit:cover;border-radius:6px;margin-bottom:3px}
 .dots{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 8px}.dots button{width:36px;height:36px;padding:0;border-radius:50%;border:2px solid #d9d2bc;overflow:hidden;cursor:pointer;background:#fff}.dots img{width:100%;height:100%;object-fit:cover;display:block}.dots small{font-weight:700}
-.cats{display:grid!important;grid-template-columns:repeat(5,1fr)!important;grid-auto-rows:auto!important;gap:14px}
+.cats{display:grid!important;grid-template-columns:repeat(6,1fr)!important;grid-auto-rows:auto!important;gap:14px}
 .cats .cat{grid-column:auto!important;grid-row:auto!important;aspect-ratio:3/4;min-height:0;height:auto;border-radius:22px!important}
 .cats .cat span{font-size:1.25rem}
-@media(max-width:800px){.cats{grid-template-columns:repeat(2,1fr)!important}.cats .cat:last-child{grid-column:1/-1!important;aspect-ratio:2/1}}
+@media(max-width:800px){.cats{grid-template-columns:repeat(2,1fr)!important}}
 /* statement */
 .statement{background:var(--emerald);color:#fff;position:relative;overflow:hidden}
 .statement::before{content:"";position:absolute;right:-90px;top:-90px;width:340px;height:340px;border-radius:50%;border:44px solid var(--lime);opacity:.9}
@@ -171,6 +171,7 @@ footer{background:var(--forest);color:var(--cream);padding:70px 0 30px}
 <a class="cat" href="#shop-dining" data-cat="dining"><img src="assets/cat-dining.jpg" alt="Dining sets" loading="lazy" onerror="this.remove()"><span>Dining Sets</span></a>
 <a class="cat" href="#shop-wardrobes" data-cat="wardrobes"><img src="assets/cat-wardrobes.jpg" alt="Wardrobes" loading="lazy" onerror="this.remove()"><span>Wardrobes</span></a>
 <a class="cat" href="#shop-office" data-cat="office"><img src="assets/cat-office.jpg" alt="Office furniture" loading="lazy" onerror="this.remove()"><span>Office Chair</span></a>
+<a class="cat" href="#shop-study" data-cat="study"><img src="assets/cat-study.jpg" alt="Study table" loading="lazy" onerror="this.remove()"><span>Study Table</span></a>
 </div></div></section>
 
 <section id="products" style="padding-top:0"><div class="wrap">
@@ -179,7 +180,7 @@ footer{background:var(--forest);color:var(--cream);padding:70px 0 30px}
 <p class="rv" style="max-width:520px;margin-top:12px">Explore furniture that brings comfort, character and style into your everyday life.</p>
 <div class="tools" id="tools">
 <input class="search-in" id="q" type="search" placeholder="Search products" aria-label="Search products">
-<button class="chip" aria-pressed="true" data-f="all">All</button><button class="chip" aria-pressed="false" data-f="sofas">Sofas</button><button class="chip" aria-pressed="false" data-f="beds">Beds</button><button class="chip" aria-pressed="false" data-f="dining">Dining Sets</button><button class="chip" aria-pressed="false" data-f="wardrobes">Wardrobes</button><button class="chip" aria-pressed="false" data-f="office">Office Chair</button>
+<button class="chip" aria-pressed="true" data-f="all">All</button><button class="chip" aria-pressed="false" data-f="sofas">Sofas</button><button class="chip" aria-pressed="false" data-f="beds">Beds</button><button class="chip" aria-pressed="false" data-f="dining">Dining Sets</button><button class="chip" aria-pressed="false" data-f="wardrobes">Wardrobes</button><button class="chip" aria-pressed="false" data-f="office">Office Chair</button><button class="chip" aria-pressed="false" data-f="study">Study Table</button>
 </div>
 <div class="pgrid" id="grid" aria-live="polite"></div>
 </div></section>
@@ -202,7 +203,7 @@ footer{background:var(--forest);color:var(--cream);padding:70px 0 30px}
 <h2>Made for <em>Your Space.</em></h2>
 <p class="intro">Have something special in mind? Tell us what you are looking for and enquire about your furniture requirements.</p>
 <form class="f" id="cf" novalidate>
-<label>Furniture category<select name="cat" required><option value="">Choose…</option><option>Sofas</option><option>Beds</option><option>Dining Sets</option><option>Wardrobes</option><option>Office Chair</option></select><span class="err"></span></label>
+<label>Furniture category<select name="cat" required><option value="">Choose…</option><option>Sofas</option><option>Beds</option><option>Dining Sets</option><option>Wardrobes</option><option>Office Chair</option><option>Study Table</option></select><span class="err"></span></label>
 <label>Preferred style<select name="style"><option value="">No preference</option><option>Modern</option><option>Classic</option><option>Minimal</option><option>Traditional</option></select></label>
 <label>Material preference<input name="material" placeholder="e.g. teak, engineered wood, fabric"></label>
 <label>Colour or finish<input name="finish" placeholder="e.g. walnut, white, natural"></label>
@@ -261,7 +262,7 @@ footer{background:var(--forest);color:var(--cream);padding:70px 0 30px}
 <footer><div class="wrap"><div class="fg">
 <div><p class="brand">Grand Malabar Furniture</p><p>The Art of Fine Living.</p></div>
 <div><h4>Explore</h4><a href="#top">Home</a><a href="#products">Products</a><a href="#offers">Offers</a><a href="#about">About</a><a href="#customization">Customization</a><a href="#showroom">Showroom</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></div>
-<div><h4>Categories</h4><a href="#shop-sofas" data-cat="sofas">Sofas</a><a href="#shop-beds" data-cat="beds">Beds</a><a href="#shop-dining" data-cat="dining">Dining Sets</a><a href="#shop-wardrobes" data-cat="wardrobes">Wardrobes</a><a href="#shop-office" data-cat="office">Office Chair</a></div>
+<div><h4>Categories</h4><a href="#shop-sofas" data-cat="sofas">Sofas</a><a href="#shop-beds" data-cat="beds">Beds</a><a href="#shop-dining" data-cat="dining">Dining Sets</a><a href="#shop-wardrobes" data-cat="wardrobes">Wardrobes</a><a href="#shop-office" data-cat="office">Office Chair</a><a href="#shop-study" data-cat="study">Study Table</a></div>
 <div><h4>Contact</h4><p>Narikkuni – Kumara Swami Road, Kozhikode, Kerala.</p><a href="tel:+919048318677">+91 90483 18677</a><a href="https://wa.me/919048318677" target="_blank" rel="noopener">WhatsApp</a></div>
 </div><p class="copy">© <span id="yr">2026</span> Grand Malabar Furniture. All rights reserved.</p></div></footer>
 
@@ -276,7 +277,7 @@ footer{background:var(--forest);color:var(--cream);padding:70px 0 30px}
 <script>
 (function(){
 var WA="919048318677",$=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return[].slice.call((r||document).querySelectorAll(s))};
-var LABEL={sofas:"Sofas",beds:"Beds",dining:"Dining Sets",wardrobes:"Wardrobes",office:"Office Chair"};
+var LABEL={sofas:"Sofas",beds:"Beds",dining:"Dining Sets",wardrobes:"Wardrobes",office:"Office Chair",study:"Study Table"};
 var P=window.PRODUCTS||[],filter="all",grid=$("#grid");
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function wa(t){return"https://wa.me/"+WA+"?text="+encodeURIComponent(t)}
@@ -305,7 +306,7 @@ grid.innerHTML=list.map(function(p,i){return'<article class="card"><div class="p
 function setFilter(f){filter=f;$$(".chip").forEach(function(c){c.setAttribute("aria-pressed",c.dataset.f===f)});render()}
 $$(".chip").forEach(function(c){c.onclick=function(){setFilter(c.dataset.f)}});$("#q").oninput=render;
 $$('a[href="#products"]').forEach(function(a){a.addEventListener("click",function(){$("#q").value="";setFilter("all")})});
-function route(){var h=location.hash,m=h.match(/^#shop-(sofas|beds|dining|wardrobes|office)$/),shop=!!m||h==="#products";
+function route(){var h=location.hash,m=h.match(/^#shop-(sofas|beds|dining|wardrobes|office|study)$/),shop=!!m||h==="#products";
 document.body.classList.toggle("shop",shop);document.body.classList.toggle("incat",!!m);
 if(m){$("#q").value="";setFilter(m[1])}
 var el=!shop&&h.length>1&&document.getElementById(h.slice(1));if(shop)scrollTo({top:0,behavior:"instant"});else if(el)el.scrollIntoView()}
